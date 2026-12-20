@@ -16,13 +16,13 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from baknin import create_app
-from baknin.nlp import ASPECT_LABELS, RULES_VERSION, _ASPECT_REGEX, _NEGATIVE, _POSITIVE, _STOPWORDS
+from agro_reviews import create_app
+from agro_reviews.nlp import ASPECT_LABELS, RULES_VERSION, _ASPECT_REGEX, _NEGATIVE, _POSITIVE, _STOPWORDS
 
 
 def normalize_base(value):
     if not isinstance(value, str) or not re.fullmatch(r"/[A-Za-z0-9_./-]*", value):
-        raise ValueError("base-path должен быть URL-путём вида /Baknin_Project/")
+        raise ValueError("base-path должен быть URL-путём вида /AGRO-REVIEWS/")
     parts = [part for part in value.split("/") if part]
     if any(part in {".", ".."} for part in parts):
         raise ValueError("base-path не должен содержать . или ..")
@@ -53,13 +53,13 @@ class PrefixLinks(HTMLParser):
     def handle_comment(self, data): self.parts.append(f"<!--{data}-->")
 
 
-def export_site(output, base_path="/Baknin_Project/", database=None):
+def export_site(output, base_path="/AGRO-REVIEWS/", database=None):
     output = Path(output)
     if output.is_symlink():
         raise ValueError("Папка результата не должна быть символической ссылкой")
     output = output.resolve()
     base = normalize_base(base_path)
-    protected = [ROOT / name for name in ("static", "templates", "data", "docs", "baknin", "scripts", "tests", ".git", ".github")]
+    protected = [ROOT / name for name in ("static", "templates", "data", "docs", "agro_reviews", "scripts", "tests", ".git", ".github")]
     if output == ROOT or output in ROOT.parents or any(output == path or path in output.parents for path in protected):
         raise ValueError("Нельзя записывать сборку поверх исходников")
     if output.exists() and not output.is_dir():
@@ -67,12 +67,12 @@ def export_site(output, base_path="/Baknin_Project/", database=None):
     source_path = Path(database).resolve(strict=True) if database is not None else None
     if source_path is not None and (source_path == output or output in source_path.parents):
         raise ValueError("Входная database не должна находиться внутри папки сборки")
-    marker = output / ".baknin-pages-build"
-    if output.exists() and any(output.iterdir()) and not (marker.is_file() and marker.read_text() == "baknin-pages-v1\n"):
+    marker = output / ".agro-reviews-pages-build"
+    if output.exists() and any(output.iterdir()) and not (marker.is_file() and marker.read_text() == "agro-reviews-pages-v1\n"):
         raise ValueError("Папка результата не пуста и не является предыдущей сборкой Pages")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="baknin-pages-db-") as temporary_db, \
-         tempfile.TemporaryDirectory(prefix=".baknin-pages-stage-", dir=output.parent) as temporary_site:
+    with tempfile.TemporaryDirectory(prefix="agro-reviews-pages-db-") as temporary_db, \
+         tempfile.TemporaryDirectory(prefix=".agro-reviews-pages-stage-", dir=output.parent) as temporary_site:
         db_path = Path(temporary_db) / "snapshot.sqlite3"
         if database is not None:
             if not source_path.is_file():
@@ -142,8 +142,8 @@ def export_site(output, base_path="/Baknin_Project/", database=None):
             (stage / "404.html").write_text("".join(parser.parts), encoding="utf-8")
         shutil.copytree(ROOT / "static", stage / "static")
         (stage / ".nojekyll").write_text("", encoding="utf-8")
-        (stage / ".baknin-pages-build").write_text("baknin-pages-v1\n", encoding="utf-8")
-        with tempfile.TemporaryDirectory(prefix=".baknin-pages-backup-", dir=output.parent) as backup_dir:
+        (stage / ".agro-reviews-pages-build").write_text("agro-reviews-pages-v1\n", encoding="utf-8")
+        with tempfile.TemporaryDirectory(prefix=".agro-reviews-pages-backup-", dir=output.parent) as backup_dir:
             previous = Path(backup_dir) / "previous"
             if output.exists():
                 output.rename(previous)
@@ -159,7 +159,7 @@ def export_site(output, base_path="/Baknin_Project/", database=None):
 def main():
     parser = argparse.ArgumentParser(description="Сборка открытого снимка для GitHub Pages")
     parser.add_argument("--output", default="_site", type=Path)
-    parser.add_argument("--base-path", default="/Baknin_Project/")
+    parser.add_argument("--base-path", default="/AGRO-REVIEWS/")
     parser.add_argument("--database", type=Path,
                         help="Явно выбранная SQLite-база; по умолчанию только справочник без отзывов")
     args = parser.parse_args()

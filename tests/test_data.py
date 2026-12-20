@@ -5,9 +5,9 @@ import hashlib
 
 import pytest
 
-from baknin.db import connect, initialize, seed_universities
-from baknin.nlp import Analyzer
-from baknin.service import (
+from agro_reviews.db import connect, initialize, seed_universities
+from agro_reviews.nlp import Analyzer
+from agro_reviews.service import (
     import_reviews, list_reviews, methodology, moderate_review, ranking,
     reclassify_reviews, university_detail,
 )
@@ -355,7 +355,7 @@ def test_reclassifying_preserves_manual_audit_and_aspects(database, tmp_path):
 
 
 def test_cli_import_option_and_moderation_queue(database, tmp_path, capsys):
-    from baknin.cli import main
+    from agro_reviews.cli import main
     path = write_jsonl(tmp_path, [record()])
     assert main(["import", "--db", str(database), "--input", str(path)]) == 0
     assert json.loads(capsys.readouterr().out)["pending_moderation"] == 1
@@ -364,7 +364,7 @@ def test_cli_import_option_and_moderation_queue(database, tmp_path, capsys):
 
 
 def test_cli_separate_pending_aspect_queue_is_safe_and_actionable(database, tmp_path, capsys):
-    from baknin.cli import main
+    from agro_reviews.cli import main
 
     import_records(database, tmp_path, [record("Хорошие преподаватели", sentiment="positive", display_allowed=False),
                                       record("Плохое общежитие")])

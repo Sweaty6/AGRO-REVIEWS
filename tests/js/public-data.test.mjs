@@ -11,7 +11,7 @@ const rules = {
   aspect_patterns: {teaching: '^преподавател\\w*$'}, positive_pattern: '^хорош\\w*$',
   negative_pattern: '^плох\\w*$', stopwords: ['и', 'но'],
 };
-const options = {basePath: '/Baknin_Project/', exportedAt: '2026-10-14T13:30:00+03:00'};
+const options = {basePath: '/AGRO-REVIEWS/', exportedAt: '2026-10-14T13:30:00+03:00'};
 function review(changes = {}) {
   return {
     id: 1, university_id: 'timiryazev', text: 'Преподаватели хорошие техническая фикстура 1',
@@ -204,10 +204,10 @@ test('source fragments cannot bypass canonical source identity', () => {
 });
 
 function requestsFor(snapshot) {
-  const context = createContext({URL, document: {querySelector: () => ({content: '/Baknin_Project/'})},
+  const context = createContext({URL, document: {querySelector: () => ({content: '/AGRO-REVIEWS/'})},
     fetch: async () => ({ok: true, json: async () => snapshot})});
   runInContext(readFileSync(new URL('../../static/pages-api.js', import.meta.url), 'utf8'), context);
-  return async path => JSON.parse(JSON.stringify(await context.BakninPagesAPI.request(path)));
+  return async path => JSON.parse(JSON.stringify(await context.AgroReviewsPagesAPI.request(path)));
 }
 
 test('date filters and monthly dynamics use the same Moscow dates visitors see', async () => {

@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from baknin.nlp import ASPECT_LABELS, Analyzer, normalize_text
+from agro_reviews.nlp import ASPECT_LABELS, Analyzer, normalize_text
 from model_training import load_dataset, select_confidence_threshold, train
 
 
 def test_python_definitions_match_canonical_website_rules():
-    from baknin import nlp
+    from agro_reviews import nlp
 
     path = Path(__file__).resolve().parent.parent / "website" / "data" / "rules.json"
     canonical = json.loads(path.read_text(encoding="utf-8"))

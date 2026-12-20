@@ -5,20 +5,20 @@
 открыть опубликованный сайт в браузере; устанавливать программу на компьютер не нужно.
 
 **Открыть сайт:**
-[https://sweaty6.github.io/Baknin_Project/](https://sweaty6.github.io/Baknin_Project/).
-Доступность проверена 14 октября 2026 года. Сейчас сайт опубликован из `gh-pages`;
-для автоматического обновления из `main` настройте GitHub Actions по инструкции.
+[https://sweaty6.github.io/AGRO-REVIEWS/](https://sweaty6.github.io/AGRO-REVIEWS/).
+В режиме публикации из ветки `gh-pages` изменения в `main` проходят сборку и тесты.
+Для автоматической публикации из `main` настройте GitHub Actions по инструкции.
 
 **[Подробно: как опубликовать сайт на GitHub Pages](docs/GITHUB_PAGES.md).**
 Весь основной процесс выполняется на сайте GitHub, без установки Python или Node.js.
 
 ## Публикация за несколько шагов
 
-1. В [Settings → Pages](https://github.com/Sweaty6/Baknin_Project/settings/pages)
+1. В [Settings → Pages](https://github.com/Sweaty6/AGRO-REVIEWS/settings/pages)
    в разделе **Build and deployment** выберите **Source: GitHub Actions**.
 2. В **Settings → Environments → github-pages** разрешите ветку `main`
    в **Deployment branches and tags**, если раньше была разрешена только `gh-pages`.
-3. Откройте [Actions](https://github.com/Sweaty6/Baknin_Project/actions),
+3. Откройте [Actions](https://github.com/Sweaty6/AGRO-REVIEWS/actions),
    выберите **Publish GitHub Pages**, нажмите **Run workflow**, выберите `main`
    и подтвердите запуск.
 4. Дождитесь зелёного результата. Откройте адрес сайта, показанный в
@@ -63,12 +63,12 @@ GitHub автоматически выполняет его процессом
 
 ```bash
 npm ci
-npm run build -- --base-path /Baknin_Project/
+npm run build -- --base-path /AGRO-REVIEWS/
 npm run preview
 ```
 
 Папка `_site` содержит готовые статические файлы. Локальный адрес —
-`http://127.0.0.1:8080/Baknin_Project/`; остановка просмотра — Ctrl+C.
+`http://127.0.0.1:8080/AGRO-REVIEWS/`; остановка просмотра — Ctrl+C.
 Подробности сборки и резервный способ публикации описаны в
 [инструкции GitHub Pages](docs/GITHUB_PAGES.md).
 

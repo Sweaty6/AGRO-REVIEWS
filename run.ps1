@@ -6,7 +6,7 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
 }
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 if ($LASTEXITCODE -ne 0) { throw "Не удалось установить зависимости" }
-& .\.venv\Scripts\python.exe -m baknin.cli init
+& .\.venv\Scripts\python.exe -m agro_reviews.cli init
 if ($LASTEXITCODE -ne 0) { throw "Не удалось подготовить базу" }
 & .\.venv\Scripts\python.exe app.py
 exit $LASTEXITCODE

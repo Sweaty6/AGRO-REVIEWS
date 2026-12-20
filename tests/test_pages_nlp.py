@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from baknin.nlp import (
+from agro_reviews.nlp import (
     ASPECT_LABELS,
     Analyzer,
     RULES_VERSION,
@@ -36,7 +36,7 @@ def browser_analyze(texts):
 require(process.argv[1]);
 const payload = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
 const result = payload.texts.map(text => {
-  try { return { result: globalThis.BakninPagesNLP.analyze(text, payload.rules) }; }
+  try { return { result: globalThis.AgroReviewsPagesNLP.analyze(text, payload.rules) }; }
   catch (error) { return { error: error.message }; }
 });
 process.stdout.write(JSON.stringify(result));

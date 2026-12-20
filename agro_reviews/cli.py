@@ -12,12 +12,12 @@ from .nlp import Analyzer
 from .service import import_reviews, list_reviews, moderate_review, reclassify_reviews
 
 
-DEFAULT_DB = Path(__file__).resolve().parent.parent / "instance" / "baknin.sqlite3"
+DEFAULT_DB = Path(__file__).resolve().parent.parent / "instance" / "agro_reviews.sqlite3"
 
 
 def parser():
     result = argparse.ArgumentParser(description="Импорт и проверка реальных отзывов об аграрных вузах")
-    result.add_argument("--db", default=os.environ.get("BAKNIN_DB", str(DEFAULT_DB)), help="Путь к SQLite базе")
+    result.add_argument("--db", default=os.environ.get("AGRO_REVIEWS_DB", str(DEFAULT_DB)), help="Путь к SQLite базе")
     commands = result.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Создать схему и добавить только метаданные пяти вузов")
     importer = commands.add_parser("import", help="Атомарно импортировать проверенные отзывы JSONL")
@@ -53,9 +53,9 @@ def main(argv=None):
                 raise ValueError("Укажите JSONL файл позиционно или через --input")
             if args.input_option and args.input_path:
                 raise ValueError("Укажите только один входной JSONL файл")
-            result = import_reviews(args.db, input_path, Analyzer(model_path=args.model_path or os.environ.get("BAKNIN_MODEL")))
+            result = import_reviews(args.db, input_path, Analyzer(model_path=args.model_path or os.environ.get("AGRO_REVIEWS_MODEL")))
         elif args.command == "reclassify":
-            result = reclassify_reviews(args.db, Analyzer(model_path=args.model_path or os.environ.get("BAKNIN_MODEL")))
+            result = reclassify_reviews(args.db, Analyzer(model_path=args.model_path or os.environ.get("AGRO_REVIEWS_MODEL")))
         elif args.review_id is None:
             if args.sentiment or args.aspects:
                 raise ValueError("Для ручной оценки нужен review_id")

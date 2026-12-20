@@ -13,19 +13,19 @@
 
 ### 1. Скачать и распаковать проект
 
-Откройте [репозиторий](https://github.com/Sweaty6/Baknin_Project), нажмите
+Откройте [репозиторий](https://github.com/Sweaty6/AGRO-REVIEWS), нажмите
 **Code → Download ZIP** и распакуйте архив средствами Windows. Можно использовать
 и готовый архив проекта. Не запускайте файлы внутри самого ZIP.
 
 Найдите распакованную папку с файлами `app.py` и `requirements.txt`.
-При скачивании с GitHub она обычно называется `Baknin_Project-main`.
+При скачивании с GitHub она обычно называется `AGRO-REVIEWS-main`.
 В Проводнике откройте эту папку, щёлкните адресную строку, введите `powershell`
 и нажмите Enter. Откроется PowerShell в нужном каталоге.
 
 Если открыли PowerShell отдельно, перейдите в папку командой, заменив путь своим:
 
 ```powershell
-cd "C:\Users\ВашеИмя\Downloads\Baknin_Project-main"
+cd "C:\Users\ВашеИмя\Downloads\AGRO-REVIEWS-main"
 Get-ChildItem app.py, requirements.txt
 ```
 
@@ -55,12 +55,12 @@ py -3.11 --version
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m baknin.cli init
+.\.venv\Scripts\python.exe -m agro_reviews.cli init
 ```
 
 Установка зависимостей требует интернета и может занять несколько минут.
 В конце инициализации выводятся `universities: 5` и `reviews_seeded: 0`.
-Создаётся локальная база `instance\baknin.sqlite3`.
+Создаётся локальная база `instance\agro_reviews.sqlite3`.
 
 Команды вызывают Python из `.venv` напрямую, поэтому активировать окружение
 и менять PowerShell ExecutionPolicy не требуется. Старую папку `venv`,
@@ -104,7 +104,7 @@ py -3.11 -m venv .venv
 | Браузер не открывает `127.0.0.1:5000` | Убедитесь, что сервер запущен, окно не закрыто и в нём нет ошибки. |
 | Порт 5000 занят | Выполните `$env:PORT = "5001"`, затем команду запуска. Откройте `http://127.0.0.1:5001/`. |
 | Ошибка скачивания зависимостей | Проверьте интернет и полный текст ошибки; не отключайте проверку сертификатов. |
-| `/health` возвращает `degraded` | Проверьте путь к подключённой модели и её метаданные. Для возврата к правилам выполните `Remove-Item Env:BAKNIN_MODEL -ErrorAction SilentlyContinue` и перезапустите сервер. |
+| `/health` возвращает `degraded` | Проверьте путь к подключённой модели и её метаданные. Для возврата к правилам выполните `Remove-Item Env:AGRO_REVIEWS_MODEL -ErrorAction SilentlyContinue` и перезапустите сервер. |
 
 ## Linux и macOS
 
@@ -115,7 +115,7 @@ py -3.11 -m venv .venv
 python3 --version
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m baknin.cli init
+.venv/bin/python -m agro_reviews.cli init
 .venv/bin/python app.py
 ```
 
@@ -134,15 +134,15 @@ python3 -m venv .venv
 Сохраните свой файл, например, как `instance\verified-reviews.jsonl` и выполните:
 
 ```powershell
-.\.venv\Scripts\python.exe -m baknin.cli import --input .\instance\verified-reviews.jsonl
-.\.venv\Scripts\python.exe -m baknin.cli audit
+.\.venv\Scripts\python.exe -m agro_reviews.cli import --input .\instance\verified-reviews.jsonl
+.\.venv\Scripts\python.exe -m agro_reviews.cli audit
 ```
 
 Вторая команда показывает очередь ручной проверки. Для подтверждения конкретного
 отзыва, например с ID `12`, используйте его фактическую оценку:
 
 ```powershell
-.\.venv\Scripts\python.exe -m baknin.cli audit 12 --sentiment positive --actor reviewer --note "Проверен исходный текст"
+.\.venv\Scripts\python.exe -m agro_reviews.cli audit 12 --sentiment positive --actor reviewer --note "Проверен исходный текст"
 ```
 
 Значения тональности: `positive`, `neutral`, `negative`. `12` в примере —
@@ -163,7 +163,7 @@ python3 -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe model_training.py --input .\instance\labeled.jsonl --output .\instance\model.joblib --report .\instance\metrics.json
-$env:BAKNIN_MODEL = (Resolve-Path .\instance\model.joblib).Path
+$env:AGRO_REVIEWS_MODEL = (Resolve-Path .\instance\model.joblib).Path
 .\.venv\Scripts\python.exe app.py
 ```
 
@@ -177,12 +177,12 @@ $env:BAKNIN_MODEL = (Resolve-Path .\instance\model.joblib).Path
 
 | Переменная | Значение по умолчанию | Назначение |
 |---|---|---|
-| `BAKNIN_DB` | `instance/baknin.sqlite3` | Путь к SQLite |
-| `BAKNIN_MODEL` | не задана | Доверенная локальная модель, иначе правила |
-| `BAKNIN_METRICS` | `instance/metrics.json` | Отчёт для подключённой версии модели |
-| `BAKNIN_MIN_REVIEWS` | `10` | Минимум пригодных отзывов для места |
-| `BAKNIN_SMOOTHING` | `10` | Параметр сглаживания `m` |
-| `BAKNIN_HOST` | `127.0.0.1` | Адрес сервера |
+| `AGRO_REVIEWS_DB` | `instance/agro_reviews.sqlite3` | Путь к SQLite |
+| `AGRO_REVIEWS_MODEL` | не задана | Доверенная локальная модель, иначе правила |
+| `AGRO_REVIEWS_METRICS` | `instance/metrics.json` | Отчёт для подключённой версии модели |
+| `AGRO_REVIEWS_MIN_REVIEWS` | `10` | Минимум пригодных отзывов для места |
+| `AGRO_REVIEWS_SMOOTHING` | `10` | Параметр сглаживания `m` |
+| `AGRO_REVIEWS_HOST` | `127.0.0.1` | Адрес сервера |
 | `PORT` | `5000` | Порт |
 
 Минимум и сглаживание — **опубликованные пилотные настройки**, ещё не подобранные на

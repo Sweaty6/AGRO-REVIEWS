@@ -16,7 +16,7 @@ import unicodedata
 
 
 SENTIMENTS = ("positive", "negative", "neutral")
-ARTIFACT_FORMAT = "baknin-tfidf-logistic-v1"
+ARTIFACT_FORMAT = "agro-reviews-tfidf-logistic-v1"
 
 # The Node website and this optional Python toolkit share one checked-in source
 # of labels, lexicons and patterns. No fallback copy can silently drift from it.

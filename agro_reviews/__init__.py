@@ -18,11 +18,11 @@ def create_app(test_config=None):
     app = Flask(__name__, template_folder=str(root / "templates"),
                 static_folder=str(root / "static"), instance_path=str(instance))
     app.config.update(
-        DATABASE=os.environ.get("BAKNIN_DB", str(instance / "baknin.sqlite3")),
-        MODEL_PATH=os.environ.get("BAKNIN_MODEL") or None,
-        METRICS_PATH=os.environ.get("BAKNIN_METRICS") or str(instance / "metrics.json"),
-        MIN_REVIEWS=int(os.environ.get("BAKNIN_MIN_REVIEWS", "10")),
-        SMOOTHING=float(os.environ.get("BAKNIN_SMOOTHING", "10")),
+        DATABASE=os.environ.get("AGRO_REVIEWS_DB", str(instance / "agro_reviews.sqlite3")),
+        MODEL_PATH=os.environ.get("AGRO_REVIEWS_MODEL") or None,
+        METRICS_PATH=os.environ.get("AGRO_REVIEWS_METRICS") or str(instance / "metrics.json"),
+        MIN_REVIEWS=int(os.environ.get("AGRO_REVIEWS_MIN_REVIEWS", "10")),
+        SMOOTHING=float(os.environ.get("AGRO_REVIEWS_SMOOTHING", "10")),
         CONFIDENCE_THRESHOLD=0.65,
         MAX_CONTENT_LENGTH=32768,
         JSON_AS_ASCII=False,

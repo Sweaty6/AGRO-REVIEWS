@@ -33,7 +33,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MultiLabelBinarizer
 
-from baknin.nlp import ARTIFACT_FORMAT, ASPECT_LABELS, Analyzer, RULES_VERSION, SENTIMENTS, normalize_text
+from agro_reviews.nlp import ARTIFACT_FORMAT, ASPECT_LABELS, Analyzer, RULES_VERSION, SENTIMENTS, normalize_text
 
 
 SPLITS = ("train", "validation", "test")
@@ -196,7 +196,7 @@ def _aspect_metrics(rows):
 def _atomic_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".baknin-", delete=False) as handle:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".agro-reviews-", delete=False) as handle:
         temporary = Path(handle.name)
         try:
             json.dump(value, handle, ensure_ascii=False, indent=2, allow_nan=False)
@@ -251,7 +251,7 @@ def train(input_path, output_path, report_path):
         "confidence_threshold": threshold_report["threshold"],
         "review_all": threshold_report["review_all"],
         "classes": list(SENTIMENTS),
-        "normalization": "baknin.nlp.normalize_text-v1; negations retained",
+        "normalization": "agro_reviews.nlp.normalize_text-v1; negations retained",
         "aspect_rules_version": RULES_VERSION,
     }
     warnings = []
@@ -274,7 +274,7 @@ def train(input_path, output_path, report_path):
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile(dir=output.parent, prefix=".baknin-model-", suffix=".joblib", delete=False) as handle:
+        with tempfile.NamedTemporaryFile(dir=output.parent, prefix=".agro-reviews-model-", suffix=".joblib", delete=False) as handle:
             temporary = Path(handle.name)
         joblib.dump({"format": ARTIFACT_FORMAT, "metadata": metadata, "pipeline": pipeline}, temporary, compress=3)
         manifest = dict(metadata, artifact_sha256=hashlib.sha256(temporary.read_bytes()).hexdigest())

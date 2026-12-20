@@ -12,7 +12,7 @@ HTML, CSS, JavaScript и публичные данные. Flask и SQLite на P
 ## Перед публикацией
 
 Нужен доступ к настройкам репозитория
-[Sweaty6/Baknin_Project](https://github.com/Sweaty6/Baknin_Project).
+[Sweaty6/AGRO-REVIEWS](https://github.com/Sweaty6/AGRO-REVIEWS).
 Для публичных репозиториев Pages доступен на GitHub Free. Для частного репозитория
 нужен тариф с поддержкой Pages, например GitHub Pro или подходящий тариф организации.
 Если рассматриваете изменение видимости на public, учитывайте: исходники и все
@@ -37,7 +37,7 @@ website/data/reviews.json
 2. Откройте **Code → Add file → Upload files**. В новом пустом репозитории
    ссылка может называться **uploading an existing file**.
 3. Загрузите содержимое папки проекта, сохраняя структуру каталогов.
-   Не загружайте весь проект одной дополнительной папкой `Baknin_Project-main`.
+   Не загружайте весь проект одной дополнительной папкой `AGRO-REVIEWS-main`.
    Не добавляйте `.git`, `.venv`, `venv`, `instance` и крупные старые архивы.
 4. Убедитесь, что `.github/workflows/pages.yml` попал в репозиторий:
    папки с точкой могут быть скрыты в Проводнике.
@@ -49,7 +49,7 @@ website/data/reviews.json
 
 ## 1. Разрешить GitHub Actions
 
-Откройте [вкладку Actions](https://github.com/Sweaty6/Baknin_Project/actions).
+Откройте [вкладку Actions](https://github.com/Sweaty6/AGRO-REVIEWS/actions).
 Если GitHub показывает кнопку включения процессов, нажмите
 **I understand my workflows, go ahead and enable them**.
 
@@ -63,7 +63,7 @@ website/data/reviews.json
 
 1. Откройте репозиторий и нажмите **Settings** в верхнем меню.
 2. В левом меню выберите **Pages** в разделе **Code and automation**.
-   Прямая ссылка: [Settings → Pages](https://github.com/Sweaty6/Baknin_Project/settings/pages).
+   Прямая ссылка: [Settings → Pages](https://github.com/Sweaty6/AGRO-REVIEWS/settings/pages).
 3. Найдите **Build and deployment**.
 4. В поле **Source** выберите **GitHub Actions**.
 
@@ -108,9 +108,9 @@ GitHub может оставить правило, разрешающее пуб
 и кнопка **Visit site**. Ссылка также видна в результате задания публикации.
 Для этого репозитория ожидаемый адрес:
 
-**https://sweaty6.github.io/Baknin_Project/**
+**https://sweaty6.github.io/AGRO-REVIEWS/**
 
-Часть `/Baknin_Project/` обязательна; соблюдайте регистр букв имени репозитория.
+Часть `/AGRO-REVIEWS/` обязательна; соблюдайте регистр букв имени репозитория.
 Если используете свой аккаунт или другое имя репозитория, адрес изменится на
 `https://ИМЯ-АККАУНТА.github.io/ИМЯ-РЕПОЗИТОРИЯ/`.
 
@@ -178,8 +178,8 @@ GitHub может оставить правило, разрешающее пуб
 | Ошибка проверки данных или сборки | Откройте красный шаг **Build public website** и исправьте указанный файл в `website/data` или исходники. |
 | Ошибка разрешений публикации | Убедитесь, что запущен штатный процесс из `main` и его разрешения не запрещены политиками организации. Не добавляйте случайные токены. |
 | `Branch "main" is not allowed to deploy to github-pages` | Settings → Environments → github-pages → Deployment branches and tags: добавьте разрешённую ветку `main`, затем повторите Run workflow. |
-| Весь сайт отвечает 404 | Проверьте полный адрес с `/Baknin_Project/`, включение Pages и зелёный результат публикации. После первого запуска дайте Pages несколько минут. |
-| Главная открывается, но нет оформления или внутренних страниц | Проверьте путь репозитория в ссылках и сборке. Для этого проекта базовый путь — `/Baknin_Project/`, а не `/`. |
+| Весь сайт отвечает 404 | Проверьте полный адрес с `/AGRO-REVIEWS/`, включение Pages и зелёный результат публикации. После первого запуска дайте Pages несколько минут. |
+| Главная открывается, но нет оформления или внутренних страниц | Проверьте путь репозитория в ссылках и сборке. Для этого проекта базовый путь — `/AGRO-REVIEWS/`, а не `/`. |
 | Новые изменения не видны | Убедитесь, что изменена ветка `main`, последняя публикация успешна и выбран Source GitHub Actions. Обновите страницу с очисткой кеша. |
 | «Недостаточно данных» | Сайт работает; для рейтинга пока нет нужной подтверждённой выборки. |
 
@@ -209,20 +209,20 @@ GitHub может оставить правило, разрешающее пуб
 
 ```bash
 npm ci
-npm run build -- --base-path /Baknin_Project/
+npm run build -- --base-path /AGRO-REVIEWS/
 npm run preview
 ```
 
 `npm ci` один раз устанавливает зафиксированные Node-зависимости.
 Повторяйте установку при изменении `package-lock.json`. Сборка создаёт `_site`
 — готовый сайт для статического хостинга. Просмотр открывается по адресу
-**http://127.0.0.1:8080/Baknin_Project/**. Остановка — Ctrl+C.
+**http://127.0.0.1:8080/AGRO-REVIEWS/**. Остановка — Ctrl+C.
 Установка Python и его зависимостей не требуется.
 
 Эквивалентная прямая команда сборки после `npm ci`:
 
 ```bash
-node scripts/build_website.mjs --output _site --base-path /Baknin_Project/
+node scripts/build_website.mjs --output _site --base-path /AGRO-REVIEWS/
 ```
 
 Для другого репозитория замените базовый путь на его имя. В автоматической

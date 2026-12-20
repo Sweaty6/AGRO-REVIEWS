@@ -251,7 +251,7 @@ export function prepareSnapshot(catalog, reviewRecords, ruleDefinitions, options
   const {universities, minimum, smoothing} = catalogInput(catalog);
   const rules = rulesInput(ruleDefinitions);
   const {reviews, sourceList} = reviewInputs(reviewRecords, universities, rules);
-  const basePath = options.basePath ?? '/Baknin_Project/';
+  const basePath = options.basePath ?? '/AGRO-REVIEWS/';
   if (typeof basePath !== 'string' || !basePath.startsWith('/') || !basePath.endsWith('/') || basePath.startsWith('//')
       || /[?#\\\u0000-\u0020\u007f]/u.test(basePath) || basePath.split('/').some(part => part === '.' || part === '..')) fail('basePath', 'нужен абсолютный путь сайта с завершающим /');
   const exportedAt = iso(options.exportedAt ?? new Date().toISOString(), 'exportedAt');

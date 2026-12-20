@@ -31,7 +31,7 @@
 
   async function snapshot() {
     if (!snapshotPromise) {
-      const configuredBase = global.document?.querySelector('meta[name="baknin-base"]')?.content || "/";
+      const configuredBase = global.document?.querySelector('meta[name="agro-reviews-base"]')?.content || "/";
       const base = configuredBase.endsWith("/") ? configuredBase : configuredBase + "/";
       snapshotPromise = (async () => {
         const response = await global.fetch(base + "data/site.json", { credentials: "same-origin" });
@@ -239,9 +239,9 @@
 
   async function request(path, options = {}) {
     let url;
-    try { url = new URL(path, "https://baknin.invalid"); }
+    try { url = new URL(path, "https://agro-reviews.invalid"); }
     catch { throw new Error("Некорректный адрес запроса"); }
-    if (url.origin !== "https://baknin.invalid") throw new Error("Неизвестный адрес запроса");
+    if (url.origin !== "https://agro-reviews.invalid") throw new Error("Неизвестный адрес запроса");
     const method = String(options.method || "GET").toUpperCase();
     const prediction = url.pathname === "/predict" || url.pathname === "/api/predict";
     if ((prediction && method !== "POST") || (!prediction && method !== "GET")) {
@@ -256,8 +256,8 @@
       if (!payload || typeof payload !== "object" || Array.isArray(payload) || typeof payload.text !== "string") {
         throw new Error("Поле text должно быть строкой");
       }
-      if (!global.BakninPagesNLP) throw new Error("Локальный анализатор недоступен. Обновите страницу.");
-      result = global.BakninPagesNLP.analyze(payload.text, data.rules);
+      if (!global.AgroReviewsPagesNLP) throw new Error("Локальный анализатор недоступен. Обновите страницу.");
+      result = global.AgroReviewsPagesNLP.analyze(payload.text, data.rules);
     } else if (url.pathname === "/api/universities") {
       result = ranking(data, filters(url.searchParams));
     } else if (url.pathname.startsWith("/api/universities/")) {
@@ -294,5 +294,5 @@
     return clone(result);
   }
 
-  global.BakninPagesAPI = Object.freeze({ request });
+  global.AgroReviewsPagesAPI = Object.freeze({ request });
 })(globalThis);

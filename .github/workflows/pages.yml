@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     name: Build and test website
+    outputs:
+      source: ${{ steps.pages_mode.outputs.source }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +33,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Check Pages publishing source
+        id: pages_mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          if [[ "$source" == legacy ]]; then
+            echo "Pages publishes from a branch. This run only validates the website." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$source" != workflow ]]; then
+            exit 1
+          fi
   publish:
+    if: needs.build.outputs.source == 'workflow' && github.ref == 'refs/heads/main'
     name: Deploy website
     needs: build
     runs-on: ubuntu-latest

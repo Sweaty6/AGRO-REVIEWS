@@ -6,7 +6,7 @@ import path from 'node:path';
 import {buildWebsite, normalizeBase, ROOT} from '../../scripts/build_website.mjs';
 
 test('Node alone builds every public page, local analysis and project-path resources', async t => {
-  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-website-test-'));
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-website-test-'));
   t.after(() => fs.rm(temporary, {recursive: true, force: true}));
   const output = path.join(temporary, 'site');
   const inputCatalog = JSON.parse(await fs.readFile(path.join(ROOT, 'website/data/catalog.json'), 'utf8'));
@@ -15,9 +15,9 @@ test('Node alone builds every public page, local analysis and project-path resou
   assert.equal(result.pages, inputCatalog.universities.length + 6);
   assert.equal(result.reviews, inputReviews.length);
   const html = await fs.readFile(path.join(output, 'index.html'), 'utf8');
-  assert.match(html, /src="\/Baknin_Project\/static\/pages-api.js"/);
-  assert.match(html, /rel="icon" type="image\/x-icon" href="\/Baknin_Project\/static\/favicon\.ico"/);
-  assert.match(html, /class="brand-symbol" src="\/Baknin_Project\/static\/brand\.png"/);
+  assert.match(html, /src="\/AGRO-REVIEWS\/static\/pages-api.js"/);
+  assert.match(html, /rel="icon" type="image\/x-icon" href="\/AGRO-REVIEWS\/static\/favicon\.ico"/);
+  assert.match(html, /class="brand-symbol" src="\/AGRO-REVIEWS\/static\/brand\.png"/);
   for (const asset of ['brand.png', 'favicon.ico']) {
     const source = await fs.readFile(path.join(ROOT, 'static', asset));
     const published = await fs.readFile(path.join(output, 'static', asset));
@@ -32,23 +32,23 @@ test('Node alone builds every public page, local analysis and project-path resou
   const universityId = inputCatalog.universities[0].id;
   const detail = await fs.readFile(path.join(output, 'universities', universityId, 'index.html'), 'utf8');
   assert.ok(detail.includes(`data-university-id="${universityId}"`));
-  assert.match(detail, /href="\/Baknin_Project\/" aria-current="page"/);
+  assert.match(detail, /href="\/AGRO-REVIEWS\/" aria-current="page"/);
   const snapshot = JSON.parse(await fs.readFile(path.join(output, 'data/site.json'), 'utf8'));
   assert.equal(snapshot.reviews.length, inputReviews.length);
   const dataset = JSON.parse(await fs.readFile(path.join(output, 'data/reviews.json'), 'utf8'));
   assert.deepEqual(dataset, inputReviews);
   const methodology = await fs.readFile(path.join(output, 'methodology/index.html'), 'utf8');
-  assert.match(methodology, /href="\/Baknin_Project\/data\/reviews\.json" download=/);
+  assert.match(methodology, /href="\/AGRO-REVIEWS\/data\/reviews\.json" download=/);
   assert.equal(Object.keys(snapshot.details).length, inputCatalog.universities.length);
   if (!inputReviews.length) assert.equal(snapshot.details[universityId].university.rank, null);
   assert.equal(snapshot.methodology.engine, 'browser_rules');
   assert.equal(snapshot.health.ml_trained, false);
-  assert.deepEqual((await fs.readdir(output)).sort(), ['.baknin-pages-build', '.nojekyll', '404.html', 'analysis', 'data', 'index.html', 'launch', 'methodology', 'reviews', 'static', 'universities'].sort());
+  assert.deepEqual((await fs.readdir(output)).sort(), ['.agro-reviews-pages-build', '.nojekyll', '404.html', 'analysis', 'data', 'index.html', 'launch', 'methodology', 'reviews', 'static', 'universities'].sort());
   assert.equal((await buildWebsite({output})).pages, inputCatalog.universities.length + 6);
 });
 
 test('Custom-domain root uses correct URLs', async t => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-domain-test-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-domain-test-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   await buildWebsite({output: path.join(directory, 'site'), basePath: '/'});
   const html = await fs.readFile(path.join(directory, 'site/index.html'), 'utf8');
@@ -57,7 +57,7 @@ test('Custom-domain root uses correct URLs', async t => {
 });
 
 test('Invalid input cannot replace a working generated site', async t => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-invalid-build-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-invalid-build-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   const output = path.join(directory, 'site');
   await buildWebsite({output});
@@ -69,19 +69,19 @@ test('Invalid input cannot replace a working generated site', async t => {
 });
 
 test('Unknown output files and source directories are preserved', async t => {
-  const output = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-user-files-'));
+  const output = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-user-files-'));
   t.after(() => fs.rm(output, {recursive: true, force: true}));
   await fs.writeFile(path.join(output, 'keep.txt'), 'User file');
   await assert.rejects(buildWebsite({output}), /пользовательские файлы/);
   assert.equal(await fs.readFile(path.join(output, 'keep.txt'), 'utf8'), 'User file');
-  for (const name of ['static', 'templates', 'data', 'docs', 'website', 'scripts', 'tests', 'baknin', '.git']) {
+  for (const name of ['static', 'templates', 'data', 'docs', 'website', 'scripts', 'tests', 'agro_reviews', '.git']) {
     await assert.rejects(buildWebsite({output: path.join(ROOT, name, 'generated-website')}), /исходников/);
   }
   await assert.rejects(buildWebsite({output: path.dirname(ROOT)}), /родительского/);
 });
 
 test('Inputs inside the generated directory cannot be deleted during replacement', async t => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-input-preserve-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-input-preserve-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   const output = path.join(directory, 'site');
   await buildWebsite({output});
@@ -92,13 +92,13 @@ test('Inputs inside the generated directory cannot be deleted during replacement
 });
 
 test('Base paths are validated', () => {
-  assert.equal(normalizeBase('/Baknin_Project'), '/Baknin_Project/');
+  assert.equal(normalizeBase('/AGRO-REVIEWS'), '/AGRO-REVIEWS/');
   assert.equal(normalizeBase('/'), '/');
   for (const value of ['https://example.org', '/../site/', '/site/./', '/?script=']) assert.throws(() => normalizeBase(value));
 });
 
 test('Input symlinks cannot hide files located inside the output directory', async t => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-input-link-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-input-link-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   const output = path.join(directory, 'site');
   await buildWebsite({output});
@@ -112,21 +112,21 @@ test('Input symlinks cannot hide files located inside the output directory', asy
 });
 
 test('Failed replacement and rollback retain the previous website backup', async t => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'baknin-rollback-preserve-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agro-reviews-rollback-preserve-'));
   t.after(() => fs.rm(directory, {recursive: true, force: true}));
   const output = path.join(directory, 'site');
   await buildWebsite({output});
   const previous = await fs.readFile(path.join(output, 'index.html'));
   const rename = fs.rename;
   fs.rename = async (from, to) => {
-    if (path.basename(from).startsWith('.baknin-website-stage-') || path.basename(from) === 'previous') {
+    if (path.basename(from).startsWith('.agro-reviews-website-stage-') || path.basename(from) === 'previous') {
       const error = new Error('Injected file-system failure'); error.code = 'EACCES'; throw error;
     }
     return rename(from, to);
   };
   try { await assert.rejects(buildWebsite({output}), /предыдущая сборка сохранена/); }
   finally { fs.rename = rename; }
-  const backup = (await fs.readdir(directory)).find(name => name.startsWith('.baknin-website-backup-'));
+  const backup = (await fs.readdir(directory)).find(name => name.startsWith('.agro-reviews-website-backup-'));
   assert.ok(backup);
   assert.deepEqual(await fs.readFile(path.join(directory, backup, 'previous/index.html')), previous);
 });

@@ -1,5 +1,5 @@
 /* Local, transparent Russian rules for the GitHub Pages edition.
- * The build exports the same rule definitions used by baknin/nlp.py.
+ * The build exports the same rule definitions used by agro_reviews/nlp.py.
  * No text leaves the browser, and this is not a trained ML model.
  */
 (function (global) {
@@ -131,5 +131,5 @@
     return result;
   }
 
-  global.BakninPagesNLP = Object.freeze({ analyze });
+  global.AgroReviewsPagesNLP = Object.freeze({ analyze });
 })(globalThis);

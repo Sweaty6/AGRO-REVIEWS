@@ -5,5 +5,5 @@ if [[ ! -x .venv/bin/python ]]; then
   python3 -m venv .venv
 fi
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m baknin.cli init
+.venv/bin/python -m agro_reviews.cli init
 exec .venv/bin/python app.py

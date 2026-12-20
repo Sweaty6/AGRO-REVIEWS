@@ -44,7 +44,7 @@ flowchart LR
 | `scripts/preview_website.mjs` | Необязательный просмотр сборки разработчиком | Нет |
 | `package.json`, `package-lock.json` | Зафиксированные зависимости Node-сборки | Нет; устанавливаются в Actions |
 | `.github/workflows/pages.yml` | Проверка, сборка и размещение сайта | Нет; работает на GitHub |
-| `baknin/`, `app.py`, `model_training.py` | Дополнительные Python-инструменты, импорт, аудит и ML-обучение | Нет |
+| `agro_reviews/`, `app.py`, `model_training.py` | Дополнительные Python-инструменты, импорт, аудит и ML-обучение | Нет |
 | `scripts/build_pages.py` | Дополнительный экспорт разрешённого снимка из SQLite | Нет; основной Pages workflow его не вызывает |
 | `docs/` | Публикация, методика и проверки | Доступны владельцу проекта |
 
@@ -75,7 +75,7 @@ GitHub Pages обслуживает статические файлы. Пост�
 
 ## Где опубликован сайт
 
-Адрес проекта: `https://sweaty6.github.io/Baknin_Project/`.
+Адрес проекта: `https://sweaty6.github.io/AGRO-REVIEWS/`.
 Файлы и workflow в репозитории сами по себе не включают Pages. Владелец должен
 выбрать Source: GitHub Actions в Settings → Pages. Подробные действия,
 проверка зелёного результата и устранение 404 описаны в

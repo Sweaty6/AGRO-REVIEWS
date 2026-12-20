@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from baknin.db import initialize, seed_universities
-from baknin.nlp import Analyzer
-from baknin.service import import_reviews
+from agro_reviews.db import initialize, seed_universities
+from agro_reviews.nlp import Analyzer
+from agro_reviews.service import import_reviews
 from scripts.build_pages import ROOT, export_site, normalize_base
 
 
@@ -16,10 +16,10 @@ def test_clean_export_has_correct_base_paths_and_real_empty_state(tmp_path):
     assert result["universities"] == 5
     assert result["reviews"] == 0
     html = (output / "index.html").read_text(encoding="utf-8")
-    assert 'href="/Baknin_Project/static/style.css"' in html
-    assert 'src="/Baknin_Project/static/pages-api.js"' in html
-    assert 'href="/Baknin_Project/analysis"' in html
-    assert 'content="/Baknin_Project/"' in html
+    assert 'href="/AGRO-REVIEWS/static/style.css"' in html
+    assert 'src="/AGRO-REVIEWS/static/pages-api.js"' in html
+    assert 'href="/AGRO-REVIEWS/analysis"' in html
+    assert 'content="/AGRO-REVIEWS/"' in html
     assert (output / "universities/timiryazev/index.html").is_file()
     assert (output / "launch/index.html").is_file()
     analysis_html = (output / "analysis/index.html").read_text(encoding="utf-8")
@@ -39,7 +39,7 @@ def test_clean_export_has_correct_base_paths_and_real_empty_state(tmp_path):
 
 
 def test_export_does_not_implicitly_read_private_database(tmp_path, monkeypatch):
-    monkeypatch.setenv("BAKNIN_DB", str(tmp_path / "should-not-exist.sqlite3"))
+    monkeypatch.setenv("AGRO_REVIEWS_DB", str(tmp_path / "should-not-exist.sqlite3"))
     export_site(tmp_path / "site")
     assert not (tmp_path / "should-not-exist.sqlite3").exists()
 
@@ -82,7 +82,7 @@ def test_build_preserves_unrecognized_existing_files(tmp_path):
     assert keep.read_text() == "user content"
 
 
-@pytest.mark.parametrize("directory", ["static", "templates", "data", "docs", "baknin", "scripts", "tests", ".git"])
+@pytest.mark.parametrize("directory", ["static", "templates", "data", "docs", "agro_reviews", "scripts", "tests", ".git"])
 def test_output_cannot_be_inside_source_directories(directory):
     with pytest.raises(ValueError, match="исходников"):
         export_site(ROOT / directory / "generated-pages")
@@ -109,4 +109,4 @@ def test_invalid_base_path_rejected(base):
 
 def test_custom_domain_root_and_project_name():
     assert normalize_base("/") == "/"
-    assert normalize_base("/Baknin_Project") == "/Baknin_Project/"
+    assert normalize_base("/AGRO-REVIEWS") == "/AGRO-REVIEWS/"

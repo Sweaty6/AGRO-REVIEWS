@@ -1,7 +1,7 @@
 """HTTP contract checks; each app uses a fresh temporary database."""
 import pytest
 
-from baknin import create_app
+from agro_reviews import create_app
 
 
 @pytest.fixture

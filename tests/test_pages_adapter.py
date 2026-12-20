@@ -6,9 +6,9 @@ import subprocess
 
 import pytest
 
-from baknin import create_app
-from baknin.nlp import Analyzer, ASPECT_LABELS, RULES_VERSION, _ASPECT_REGEX, _NEGATIVE, _POSITIVE, _STOPWORDS
-from baknin.service import import_reviews
+from agro_reviews import create_app
+from agro_reviews.nlp import Analyzer, ASPECT_LABELS, RULES_VERSION, _ASPECT_REGEX, _NEGATIVE, _POSITIVE, _STOPWORDS
+from agro_reviews.service import import_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,7 +46,7 @@ def published(tmp_path):
     import_reviews(database, source, Analyzer())
     universities = client.get("/api/universities").json
     manifest = {
-        "format": 1, "exported_at": "2026-10-13T10:00:00Z", "base_path": "/Baknin_Project/",
+        "format": 1, "exported_at": "2026-10-13T10:00:00Z", "base_path": "/AGRO-REVIEWS/",
         "universities": universities,
         "reviews": client.get("/api/reviews?per_page=100").json["items"],
         "details": {item["id"]: client.get(f"/api/universities/{item['id']}").json for item in universities["items"]},
@@ -67,7 +67,7 @@ def browser_requests(manifest, requests, failed_fetches=0):
     script = """
 const payload = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
 const calls = [];
-global.document = {querySelector: () => ({content: '/Baknin_Project/'})};
+global.document = {querySelector: () => ({content: '/AGRO-REVIEWS/'})};
 global.fetch = async (url) => {
   calls.push(url);
   if (calls.length <= payload.failed_fetches) throw new Error('Temporary fixture network failure');
@@ -79,7 +79,7 @@ require(process.argv[2]);
   const results = [];
   for (const entry of payload.requests) {
     try {
-      const result = await global.BakninPagesAPI.request(entry.path, entry.options || {});
+      const result = await global.AgroReviewsPagesAPI.request(entry.path, entry.options || {});
       results.push({result});
       if (entry.mutate) result.items[0].text = 'mutated caller value';
     } catch (error) { results.push({error: error.message}); }
@@ -102,7 +102,7 @@ def test_ranking_filters_baseline_topics_ties_and_small_samples_match_server(pub
         "?sentiment=positive", "?aspect=teaching", "?source_id=1", "?university_id=timiryazev",
     ]]
     browser = browser_requests(manifest, [{"path": path} for path in paths])
-    assert browser["calls"] == ["/Baknin_Project/data/site.json"]
+    assert browser["calls"] == ["/AGRO-REVIEWS/data/site.json"]
     for path, entry in zip(paths, browser["results"], strict=True):
         expected = client.get(path).json
         result = entry["result"]
@@ -155,7 +155,7 @@ def test_methodology_health_detail_and_prediction_describe_browser_rules(publish
     assert prediction["confidence"] is None and prediction["needs_review"] is True
     assert prediction["mixed"] is True
     assert "локально в браузере" in prediction["explanation"]
-    assert result["calls"] == ["/Baknin_Project/data/site.json"]
+    assert result["calls"] == ["/AGRO-REVIEWS/data/site.json"]
 
 
 @pytest.mark.parametrize("query", [
@@ -177,7 +177,7 @@ def test_failed_snapshot_can_retry_and_callers_cannot_mutate_cache(published):
     assert "error" in result["results"][0]
     assert result["results"][1]["result"]["items"][0]["text"] == "mutated caller value"
     assert result["results"][2]["result"]["items"][0]["text"] != "mutated caller value"
-    assert result["calls"] == ["/Baknin_Project/data/site.json"] * 2
+    assert result["calls"] == ["/AGRO-REVIEWS/data/site.json"] * 2
 
 
 def test_hidden_text_not_searchable_and_unknown_university_is_controlled(published):

@@ -7,11 +7,11 @@ import nunjucks from 'nunjucks';
 import {prepareSnapshot} from './lib/public-data.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MARKER = 'baknin-pages-v1\n';
+const MARKER = 'agro-reviews-pages-v1\n';
 const assets = ['app.js', 'style.css', 'pages-api.js', 'pages-nlp.js', 'brand.png', 'favicon.ico'];
 
-export function normalizeBase(value = '/Baknin_Project/') {
-  if (typeof value !== 'string' || !/^\/[A-Za-z0-9_./-]*$/.test(value)) throw new Error('base-path должен иметь вид /Baknin_Project/');
+export function normalizeBase(value = '/AGRO-REVIEWS/') {
+  if (typeof value !== 'string' || !/^\/[A-Za-z0-9_./-]*$/.test(value)) throw new Error('base-path должен иметь вид /AGRO-REVIEWS/');
   const parts = value.split('/').filter(Boolean);
   if (parts.some(part => part === '.' || part === '..')) throw new Error('base-path не должен содержать . или ..');
   return '/' + parts.join('/') + (parts.length ? '/' : '');
@@ -24,7 +24,7 @@ function contains(parent, child) {
 
 async function outputDirectory(value) {
   const output = path.resolve(value);
-  const protectedPaths = ['templates', 'static', 'data', 'docs', 'website', 'baknin', 'scripts', 'tests', '.git', '.github', 'node_modules'];
+  const protectedPaths = ['templates', 'static', 'data', 'docs', 'website', 'agro_reviews', 'scripts', 'tests', '.git', '.github', 'node_modules'];
   if (contains(output, ROOT) || protectedPaths.some(name => contains(path.join(ROOT, name), output))) {
     throw new Error('Нельзя записывать сборку поверх исходников или родительского каталога проекта');
   }
@@ -36,7 +36,7 @@ async function outputDirectory(value) {
     const stat = await fs.lstat(output);
     if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error('output должен быть обычной папкой');
     if ((await fs.readdir(output)).length) {
-      const marker = await fs.readFile(path.join(output, '.baknin-pages-build'), 'utf8').catch(() => '');
+      const marker = await fs.readFile(path.join(output, '.agro-reviews-pages-build'), 'utf8').catch(() => '');
       if (marker !== MARKER) throw new Error('Папка результата содержит пользовательские файлы; выберите пустую папку');
     }
   } catch (error) {
@@ -56,7 +56,7 @@ async function completeSnapshot(snapshot) {
     fetch: async () => ({ok: true, json: async () => snapshot})});
   vm.runInContext(await fs.readFile(path.join(ROOT, 'static/pages-api.js'), 'utf8'), context,
     {filename: 'pages-api.js', timeout: 1000});
-  const adapter = context.BakninPagesAPI;
+  const adapter = context.AgroReviewsPagesAPI;
   snapshot.universities = await adapter.request('/api/universities');
   for (const university of snapshot.universities.items) {
     snapshot.details[university.id] = await adapter.request('/api/universities/' + university.id);
@@ -65,7 +65,7 @@ async function completeSnapshot(snapshot) {
   return snapshot;
 }
 
-export async function buildWebsite({output = '_site', basePath = '/Baknin_Project/',
+export async function buildWebsite({output = '_site', basePath = '/AGRO-REVIEWS/',
   catalog = path.join(ROOT, 'website/data/catalog.json'), reviews = path.join(ROOT, 'website/data/reviews.json'),
   rules = path.join(ROOT, 'website/data/rules.json'), exportedAt} = {}) {
   const base = normalizeBase(basePath);
@@ -83,7 +83,7 @@ export async function buildWebsite({output = '_site', basePath = '/Baknin_Projec
     if (endpoint === 'launch_page') return '/launch';
     throw new Error('Неподдерживаемая ссылка в шаблоне: ' + endpoint);
   }
-  const stage = await fs.mkdtemp(path.join(path.dirname(target), '.baknin-website-stage-'));
+  const stage = await fs.mkdtemp(path.join(path.dirname(target), '.agro-reviews-website-stage-'));
   let backup;
   let preserveBackup = false;
   try {
@@ -109,10 +109,10 @@ export async function buildWebsite({output = '_site', basePath = '/Baknin_Projec
     await fs.mkdir(path.join(stage, 'static'));
     for (const file of assets) await fs.copyFile(path.join(ROOT, 'static', file), path.join(stage, 'static', file));
     await fs.writeFile(path.join(stage, '.nojekyll'), '');
-    await fs.writeFile(path.join(stage, '.baknin-pages-build'), MARKER);
+    await fs.writeFile(path.join(stage, '.agro-reviews-pages-build'), MARKER);
     try {
       await fs.lstat(target);
-      backup = await fs.mkdtemp(path.join(path.dirname(target), '.baknin-website-backup-'));
+      backup = await fs.mkdtemp(path.join(path.dirname(target), '.agro-reviews-website-backup-'));
       await fs.rename(target, path.join(backup, 'previous'));
     } catch (error) { if (error.code !== 'ENOENT') throw error; }
     try { await fs.rename(stage, target); }
@@ -140,7 +140,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const names = {'--output': 'output', '--base-path': 'basePath', '--catalog': 'catalog', '--reviews': 'reviews', '--rules': 'rules'};
     for (let i = 2; i < process.argv.length; i += 2) {
       if (!names[process.argv[i]] || !process.argv[i + 1] || process.argv[i + 1].startsWith('--')) {
-        throw new Error('Используйте --output ПАПКА, --base-path /Baknin_Project/ и необязательные --catalog, --reviews, --rules');
+        throw new Error('Используйте --output ПАПКА, --base-path /AGRO-REVIEWS/ и необязательные --catalog, --reviews, --rules');
       }
       options[names[process.argv[i]]] = process.argv[i + 1];
     }
