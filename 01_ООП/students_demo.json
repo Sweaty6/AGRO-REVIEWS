@@ -1,0 +1,41 @@
+[
+  {
+    "student_id": 1,
+    "surname": "Иванов",
+    "name": "Иван",
+    "patronymic": "Иванович",
+    "birth_date": "2004-08-10",
+    "address": "Липецк",
+    "phone": "+79000000001",
+    "faculty": "Информатика",
+    "course": 3,
+    "group": "ПИ-31",
+    "gpa": 4.7
+  },
+  {
+    "student_id": 2,
+    "surname": "Петров",
+    "name": "Пётр",
+    "patronymic": "Петрович",
+    "birth_date": "2005-04-03",
+    "address": "Елец",
+    "phone": "+79000000002",
+    "faculty": "Агрономия",
+    "course": 2,
+    "group": "АГ-21",
+    "gpa": 4.1
+  },
+  {
+    "student_id": 3,
+    "surname": "Сидорова",
+    "name": "Анна",
+    "patronymic": "Игоревна",
+    "birth_date": "2006-02-01",
+    "address": "Липецк",
+    "phone": "+79000000003",
+    "faculty": "Информатика",
+    "course": 3,
+    "group": "ПИ-31",
+    "gpa": 3.9
+  }
+]
