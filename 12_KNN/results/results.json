@@ -1,0 +1,12 @@
+{
+  "Iris CV macro-F1": 0.9666013071895424,
+  "Iris test macro-F1": 1.0,
+  "Iris test accuracy": 1.0,
+  "ошибок Iris": 0,
+  "k": 15,
+  "p": 2,
+  "веса": "distance",
+  "CV F1 с шумом": 0.8817678182384066,
+  "digits test macro-F1": 0.985890641187982,
+  "Amazon test macro-F1": 0.7815746940660355
+}
