@@ -544,6 +544,10 @@
       "official_url_live_verified": false,
       "review_sources": [
         {
+          "platform": "Яндекс Карты",
+          "url": "https://yandex.com/maps/org/yuzhno_uralskiy_gosudarstvenny_agrarny_universitet/1719218972/reviews/"
+        },
+        {
           "platform": "2ГИС · Троицк",
           "url": "https://2gis.ru/troick/firm/70000001040493199/tab/reviews"
         },
@@ -824,8 +828,12 @@
       "official_url_live_verified": true,
       "review_sources": [
         {
-          "platform": "Яндекс Карты",
+          "platform": "Яндекс Карты · главный корпус",
           "url": "https://yandex.com/maps/org/krasnoyarskiy_gosudarstvenny_agrarny_universitet/6171601441/reviews/"
+        },
+        {
+          "platform": "Яндекс Карты · Институт экономики и управления АПК",
+          "url": "https://yandex.com/maps/org/krasnoyarskiy_gosudarstvenny_agrarny_universitet_institut_ekonomiki_i_upravleniya_apk/79787675504/reviews/"
         },
         {
           "platform": "2ГИС",
@@ -849,6 +857,10 @@
         {
           "platform": "Яндекс Карты",
           "url": "https://yandex.com/maps/org/kuzbasskiy_gosudarstvenny_agrarny_universitet_imeni_v_n_poletskova/137556396367/reviews/"
+        },
+        {
+          "platform": "Яндекс Карты · отзывы из выборки",
+          "url": "https://yandex.com/maps/org/kuzbasskiy_gosudarstvenny_agrarny_universitet_imeni_v_n_poletskova/1014422800/reviews/"
         },
         {
           "platform": "2ГИС",
@@ -956,7 +968,12 @@
       "region": "Донецкая область",
       "official_url": "https://donagra.ru/kontakt.php",
       "official_url_live_verified": true,
-      "review_sources": []
+      "review_sources": [
+        {
+          "platform": "Яндекс Карты",
+          "url": "https://yandex.com/maps/org/donbasskaya_agrarnaya_akademiya/178078669748/reviews/"
+        }
+      ]
     },
     {
       "id": "hau",
@@ -966,7 +983,12 @@
       "region": "Херсонская область",
       "official_url": "https://hau-edu.ru/",
       "official_url_live_verified": true,
-      "review_sources": []
+      "review_sources": [
+        {
+          "platform": "Яндекс Карты",
+          "url": "https://yandex.com/maps/org/khersonskiy_gosudarstvenny_agrarny_universitet/1013968507/reviews/"
+        }
+      ]
     }
   ]
 }
